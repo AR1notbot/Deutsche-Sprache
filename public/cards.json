@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "cards": [
+    {
+      "id": "praxis-001",
+      "type": "Phrase",
+      "topic": "Beim Arzt",
+      "de": "Ich möchte einen Termin vereinbaren.",
+      "uk": "Я хотів би записатися на прийом.",
+      "example": "Guten Tag, ich möchte einen Termin für nächste Woche vereinbaren."
+    },
+    {
+      "id": "alltag-001",
+      "type": "Dialog",
+      "topic": "Alltag",
+      "de": "– Entschuldigung, ich bin zu spät.\n– Macht nichts!",
+      "uk": "– Вибачте, я запізнився.\n– Нічого страшного!"
+    },
+    {
+      "id": "beruf-001",
+      "type": "Wort",
+      "topic": "Beruf",
+      "de": "die Erfahrung",
+      "uk": "досвід",
+      "example": "Ich habe viel Erfahrung mit CNC-Maschinen."
+    },
+    {
+      "id": "praxis-002",
+      "type": "Phrase",
+      "topic": "Beim Arzt",
+      "de": "Ich brauche ein neues Rezept.",
+      "uk": "Мені потрібен новий рецепт."
+    },
+    {
+      "id": "alltag-002",
+      "type": "Phrase",
+      "topic": "Alltag",
+      "de": "Könnten Sie das bitte wiederholen?",
+      "uk": "Чи могли б ви це повторити?"
+    },
+    {
+      "id": "beruf-002",
+      "type": "Dialog",
+      "topic": "Beruf",
+      "de": "– Wann können Sie anfangen?\n– Ab nächster Woche.",
+      "uk": "– Коли ви можете почати?\n– З наступного тижня."
+    },
+    {
+      "id": "praxis-003",
+      "type": "Dialog",
+      "topic": "Beim Arzt",
+      "de": "– Haben Sie Ihre Versichertenkarte dabei?\n– Ja, hier bitte.",
+      "uk": "– Ви маєте з собою страхову картку?\n– Так, ось, будь ласка."
+    },
+    {
+      "id": "alltag-003",
+      "type": "Wort",
+      "topic": "Alltag",
+      "de": "der Anschlusszug",
+      "uk": "поїзд, на який пересідають",
+      "example": "Wir haben den Anschlusszug verpasst."
+    },
+    {
+      "id": "beruf-003",
+      "type": "Phrase",
+      "topic": "Beruf",
+      "de": "Ich arbeite seit vielen Jahren im Maschinenbau.",
+      "uk": "Я багато років працюю в машинобудуванні."
+    },
+    {
+      "id": "praxis-004",
+      "type": "Wort",
+      "topic": "Beim Arzt",
+      "de": "die Überweisung",
+      "uk": "направлення до лікаря",
+      "example": "Brauche ich eine Überweisung?"
+    },
+    {
+      "id": "alltag-004",
+      "type": "Phrase",
+      "topic": "Alltag",
+      "de": "Kann ich mit Karte zahlen?",
+      "uk": "Можна заплатити карткою?"
+    },
+    {
+      "id": "beruf-004",
+      "type": "Phrase",
+      "topic": "Beruf",
+      "de": "Ich würde mich gerne bei Ihnen bewerben.",
+      "uk": "Я хотів би подати заявку на роботу у вашій компанії."
+    }
+  ]
+}
