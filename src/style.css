@@ -503,3 +503,15 @@ aside {
     gap: 5px;
   }
 }
+
+/* Deck selector and card actions */
+.deckbar { display:flex; align-items:center; gap:10px; margin:0 0 16px; }
+.deckbar label { font-size:14px; color:var(--muted); }
+.deckbar select { flex:1; min-width:0; }
+.meta { flex-wrap:wrap; }
+.meta .card-menu { padding:2px 12px; font-size:24px; line-height:1; min-height:36px; }
+.danger { color:#a83227; background:#fff3ec; border-color:#efcabc; }
+.danger:hover { background:#ffe5d7; }
+dialog input { font:inherit; width:100%; min-width:0; padding:9px; margin:7px 0; border:1px solid var(--line); border-radius:12px; }
+dialog { max-height:90dvh; overflow:auto; }
+@media (max-width:620px) { .deckbar { gap:8px; } .deckbar label { font-size:12px; } .meta .card-menu { padding:2px 9px; } }

@@ -8,6 +8,7 @@ export type Item = {
   topic?: string;
   example?: string;
   audio?: string;
+  deck?: string;
 };
 type Event = { id: string; dir: Direction; log: ReviewLog };
 export type Data = {
@@ -15,20 +16,35 @@ export type Data = {
   cards: Item[];
   progress: Record<string, Card>;
   history: Event[];
-  settings: { dir: Direction };
+  decks?: string[];
+  settings: { dir: Direction; deck?: string };
 };
 export const types = ["Phrase", "Dialog", "Wort"];
+export const DEFAULT_DECK = "Основний словник";
+export const cardDeck = (c: Item) => c.deck || DEFAULT_DECK;
+export function normalize(db: Data): Data {
+  db.cards.forEach(c => { c.deck = cardDeck(c); });
+  db.decks = [...new Set([DEFAULT_DECK, ...(db.decks || []), ...db.cards.map(cardDeck)])];
+  if (!db.decks.includes(db.settings.deck || "")) db.settings.deck = "";
+  return db;
+}
+export function deleteCard(db: Data, id: string) {
+  db.cards = db.cards.filter(c => c.id !== id);
+  delete db.progress[key(id, "de")];
+  delete db.progress[key(id, "uk")];
+  db.history = db.history.filter(e => e.id !== id);
+}
 const scheduler = fsrs({ enable_fuzz: false });
 export const key = (id: string, d: Direction) => d + ":" + id;
 export const complete = (c: Item) => c.de.trim() && c.uk.trim();
 export function empty(cards: Item[]): Data {
-  return {
+  return normalize({
     schemaVersion: 1,
     cards,
     progress: {},
     history: [],
-    settings: { dir: "de" },
-  };
+    settings: { dir: "de", deck: "" },
+  });
 }
 export function grade(
   db: Data,
@@ -50,7 +66,7 @@ function check(v: unknown): asserts v {
     );
 }
 export function parseCards(v: any): Item[] {
-  check(v?.schemaVersion === 1 && Array.isArray(v.cards) && v.cards.length);
+  check(v?.schemaVersion === 1 && Array.isArray(v.cards));
   const ids = new Set();
   return v.cards.map((c: any) => {
     check(
@@ -61,7 +77,7 @@ export function parseCards(v: any): Item[] {
         types.includes(c.type),
     );
     ids.add(c.id);
-    for (const name of ["de", "uk", "topic", "example", "audio"])
+    for (const name of ["de", "uk", "topic", "example", "audio", "deck"])
       check(c[name] === undefined || typeof c[name] === "string");
     check(c.de?.trim() || c.uk?.trim());
     return {
@@ -72,6 +88,7 @@ export function parseCards(v: any): Item[] {
       topic: c.topic,
       example: c.example,
       audio: c.audio,
+      deck: c.deck?.trim() || DEFAULT_DECK,
     };
   });
 }
@@ -86,6 +103,11 @@ export function restore(v: any) {
       !Array.isArray(v.progress),
   );
   db.settings.dir = v.settings.dir;
+  check(v.decks === undefined || (Array.isArray(v.decks) && v.decks.every((x: any) => typeof x === "string" && x.trim() === x && x.length > 0)));
+  check(v.settings.deck === undefined || typeof v.settings.deck === "string");
+  db.decks = v.decks || db.decks;
+  db.settings.deck = v.settings.deck || "";
+  normalize(db);
   // Rebuild using the pinned scheduler and reject inconsistent logs or states.
   const matches = (a: object, b: any) =>
     Object.entries(a).every(
@@ -125,7 +147,7 @@ export async function openDB(seed: () => Promise<Item[]>): Promise<Data> {
   });
   if (record) {
     revision = record.revision;
-    return record.data;
+    return normalize(record.data);
   }
   const data = empty(await seed());
   await save(data);

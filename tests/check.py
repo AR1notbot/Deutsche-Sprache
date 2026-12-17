@@ -93,3 +93,21 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as profile:
  p.reload();p.wait_for_selector('.phrase');click('p4');assert len(download('backup')['cards'])==13
  assert not errors,errors
  print('Standalone, mobile, new card, restore and corruption checks OK')
+ click('new-deck')
+ p.locator('[name=deckname]').fill('Мовний курс')
+ p.locator('form .primary').click();p.wait_for_selector('dialog',state='hidden')
+ assert p.locator('#deck').input_value()=='Мовний курс'
+ click('add');p.locator('[name=de]').fill('Guten Abend');p.locator('[name=uk]').fill('Добрий вечір')
+ p.locator('form .primary').click();p.wait_for_selector('dialog',state='hidden')
+ click('p0');assert p.locator('.phrase').inner_text() in ['Guten Abend','Добрий вечір']
+ click('card-menu');p.locator('dialog [data-action^=edit]').click()
+ p.locator('[name=topic]').fill('Kurs');p.locator('form .primary').click()
+ p.wait_for_selector('dialog',state='hidden')
+ click('card-menu');p.locator('dialog [data-action^=delete]').click()
+ p.wait_for_selector('dialog',state='hidden')
+ assert p.locator('.phrase').count()==0
+ p.locator('#deck').select_option('');p.wait_for_selector('.phrase')
+ click('p4');final=download('backup')
+ assert 'Мовний курс' in final['decks'] and len(final['cards'])==13
+ assert not errors,errors
+ print('Deck switching, creation, study edit and deletion OK')
